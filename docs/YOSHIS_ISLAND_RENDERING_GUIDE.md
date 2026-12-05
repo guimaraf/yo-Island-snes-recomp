@@ -35,7 +35,7 @@ scenarios; some adjustments remain opt-in build variants.
 ## 1. Establish which implementation is actually running
 
 The supported source identity is **Super Mario World 2: Yoshi's Island (USA)**,
-as specified in [rom_identity.txt](rom_identity.txt). Its expected SHA-256 is
+as specified in [rom_identity.txt](../rom_identity.txt). Its expected SHA-256 is
 `9b4957466798bbdb5b43a450bbb60b2591ae81d95b891430f62d53ca62e8bc7b`.
 The project uses Super FX/GSU emulation, but the presence of that coprocessor
 does not identify the source of a rendering artifact.
@@ -43,7 +43,7 @@ does not identify the source of a rendering artifact.
 Before diagnosing a new report, record:
 
 - Port commit, dirty diff, framework gitlink, framework HEAD and local diff.
-- Pins in [framework_pins.txt](framework_pins.txt), including nested modules.
+- Pins in [framework_pins.txt](../framework_pins.txt), including nested modules.
 - The framework root actually selected by CMake. This checkout selects
   `modules/snesrecomp`; do not silently substitute the other `snesrecomp/`
   directory or another game's framework.
@@ -93,7 +93,7 @@ model, not an instruction to reorder beam events.
 
 ### 2.1 One beam owns guest time
 
-[src/game_rtl.c](src/game_rtl.c) delegates execution to
+[src/game_rtl.c](../src/game_rtl.c) delegates execution to
 `snes_beam_frame_driver_run_frame()`. The framework derives the field endpoint
 from the shared beam, rather than advancing a second independent beam or
 guessing a CPU budget that happens to resemble a frame.
@@ -106,7 +106,7 @@ line does not mean the GSU executed separately for each reconstructed line.
 The change from the old custom driver eliminated full-screen intro blackouts
 in the user's tests. Preserve this baseline when investigating a localized
 artifact. See the matching framework
-[frame-model contract](modules/snesrecomp/docs/FRAME_MODEL_HOSTS.md).
+[frame-model contract](../modules/snesrecomp/docs/FRAME_MODEL_HOSTS.md).
 
 ### 2.2 A host call, a field and a presentation are different identifiers
 
@@ -123,7 +123,7 @@ the reconstructed output row by themselves.
 ### 2.3 Registers and graphics memories need coherent history
 
 The raster implementation in
-[ppu.c](modules/snesrecomp/runner/src/snes/ppu.c) maintains field baselines and
+[ppu.c](../modules/snesrecomp/runner/src/snes/ppu.c) maintains field baselines and
 bounded histories for display registers, OAM and committed VRAM/CGRAM updates.
 `ppu_rasterApplyLine()` reconstructs the state appropriate to the output line.
 The AOT `WriteVramWord` path also participates in the memory history.
@@ -162,7 +162,7 @@ baseline state before adding buffer clears or frame delays.
 ## 3. The exact visible-line order
 
 The authoritative loop is
-[beam_frame_driver.c](modules/snesrecomp/runner/src/beam_frame_driver.c),
+[beam_frame_driver.c](../modules/snesrecomp/runner/src/beam_frame_driver.c),
 `snes_beam_frame_driver_draw_ppu_frame_observed_deferred_scroll()`.
 
 1. Begin reconstruction and apply pre-visible journal entries, including
@@ -198,7 +198,7 @@ Masks use bits BG1=`01`, BG2=`02`, BG3=`04`, BG4=`08`.
 | `YI_ER12_BG3_PAIR_TEST=ON` | `06` | `04`, conditional | Continuous; requires the BG2 option ON |
 | Historical boss `DelayBG2` request, normal build | Adds BG2 to existing BG3 | `00` | While the experiment is armed/active; ends with the timed request |
 
-Both build options default to OFF in [CMakeLists.txt](CMakeLists.txt).
+Both build options default to OFF in [CMakeLists.txt](../CMakeLists.txt).
 Versioning a validated test build did **not** promote its policy to the normal
 default. The pair-build name is `Yoshi's Island recomp.ER12-BG3Pair-test.exe`.
 
@@ -483,18 +483,18 @@ execution still requires authorization under the project's working rules.
 
 | File | Responsibility |
 | --- | --- |
-| [src/game_rtl.c](src/game_rtl.c) | Port hooks, selected scroll masks, renderer override lifetime and observer integration |
-| [src/render_capture.h](src/render_capture.h) | Receiver, timed buffers, images, telemetry schemas, export and loss reporting |
-| [beam_frame_driver.c](modules/snesrecomp/runner/src/beam_frame_driver.c) / [.h](modules/snesrecomp/runner/src/beam_frame_driver.h) | Beam endpoint, HDMA/replay ordering and selective consumed-scroll policies |
-| [ppu.c](modules/snesrecomp/runner/src/snes/ppu.c) / [ppu.h](modules/snesrecomp/runner/src/snes/ppu.h) | Raster history, state restoration, renderer implementations and composition |
-| [snes.c](modules/snesrecomp/runner/src/snes/snes.c) | Beam-side field boundary and line-0 HDMA source snapshot notifications |
-| [dma.c](modules/snesrecomp/runner/src/snes/dma.c) | Real DMA/HDMA channels, initialization and transfer execution |
-| [common_rtl.c](modules/snesrecomp/runner/src/common_rtl.c) | Shared integration, including AOT graphics-memory writes |
-| [superfx.c](modules/snesrecomp/runner/src/snes/superfx.c) | GSU emulation and existing job/counter observations; not an automatic diagnosis |
-| [CMakeLists.txt](CMakeLists.txt), [framework_pins.txt](framework_pins.txt) | Variant defaults, selected implementation and revision provenance |
+| [src/game_rtl.c](../src/game_rtl.c) | Port hooks, selected scroll masks, renderer override lifetime and observer integration |
+| [src/render_capture.h](../src/render_capture.h) | Receiver, timed buffers, images, telemetry schemas, export and loss reporting |
+| [beam_frame_driver.c](../modules/snesrecomp/runner/src/beam_frame_driver.c) / [.h](../modules/snesrecomp/runner/src/beam_frame_driver.h) | Beam endpoint, HDMA/replay ordering and selective consumed-scroll policies |
+| [ppu.c](../modules/snesrecomp/runner/src/snes/ppu.c) / [ppu.h](../modules/snesrecomp/runner/src/snes/ppu.h) | Raster history, state restoration, renderer implementations and composition |
+| [snes.c](../modules/snesrecomp/runner/src/snes/snes.c) | Beam-side field boundary and line-0 HDMA source snapshot notifications |
+| [dma.c](../modules/snesrecomp/runner/src/snes/dma.c) | Real DMA/HDMA channels, initialization and transfer execution |
+| [common_rtl.c](../modules/snesrecomp/runner/src/common_rtl.c) | Shared integration, including AOT graphics-memory writes |
+| [superfx.c](../modules/snesrecomp/runner/src/snes/superfx.c) | GSU emulation and existing job/counter observations; not an automatic diagnosis |
+| [CMakeLists.txt](../CMakeLists.txt), [framework_pins.txt](../framework_pins.txt) | Variant defaults, selected implementation and revision provenance |
 | [_errorRender.md](_errorRender.md) | Canonical per-issue evidence, hashes, validation and historical renumbering |
-| [ER12-capture.md](scripts/ER12-capture.md), [ER07-boss-capture.md](scripts/ER07-boss-capture.md), [ER09-capture.md](scripts/ER09-capture.md) | Collector-specific usage; read experiment statements against the current issue closure |
-| [FRAME_MODEL_HOSTS.md](modules/snesrecomp/docs/FRAME_MODEL_HOSTS.md), [SDL_BACKENDS.md](modules/snesrecomp/docs/SDL_BACKENDS.md) | Matching framework integration and presentation documentation |
+| [ER12-capture.md](../scripts/ER12-capture.md), [ER07-boss-capture.md](../scripts/ER07-boss-capture.md), [ER09-capture.md](../scripts/ER09-capture.md) | Collector-specific usage; read experiment statements against the current issue closure |
+| [FRAME_MODEL_HOSTS.md](../modules/snesrecomp/docs/FRAME_MODEL_HOSTS.md), [SDL_BACKENDS.md](../modules/snesrecomp/docs/SDL_BACKENDS.md) | Matching framework integration and presentation documentation |
 
 Important local evidence anchors are preserved under `G:\x2`:
 

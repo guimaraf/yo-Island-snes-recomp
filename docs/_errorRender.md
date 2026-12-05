@@ -8,7 +8,7 @@ For the implemented rendering path, reusable diagnostic lessons and capture
 interpretation, see [Yoshi's Island Rendering and Troubleshooting Guide](YOSHIS_ISLAND_RENDERING_GUIDE.md).
 
 This document is in the workspace root. The supplied images are preserved in
-`_errorRender/`, inside the port directory.
+`docs/_errorRender/`, inside the port directory.
 The images are complete copies of the attachments provided by the user, without
 cropping or editing. Their numbering preserves the order in the message, not
 necessarily the video's chronological order.

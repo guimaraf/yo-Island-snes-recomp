@@ -24,7 +24,7 @@ No external source, ROM, graphics asset or binary was imported into the project.
 
 The disassembly README identifies NTSC-US 1.0 and publishes SHA-256
 `9B4957466798BBDB5B43A450BBB60B2591AE81D95B891430F62D53CA62E8BC7B`.
-That matches [rom_identity.txt](rom_identity.txt), making these labels more
+That matches [rom_identity.txt](../rom_identity.txt), making these labels more
 directly applicable than addresses from an unidentified regional revision.
 This matches declared identities; no ROM was assembled or byte-compared here.
 See the pinned [README](https://github.com/brunovalads/yoshisisland-disassembly/blob/fb79f7994fb19146de35c02fb98fee8af5877372/README.md).
@@ -54,7 +54,7 @@ format. Do not decode these source bytes as SNES planar tiles or interpret
 the selector bit as an alignment bug.
 
 **Local cross-check:** `color()` in
-[superfx.c](modules/snesrecomp/runner/src/snes/superfx.c) already implements
+[superfx.c](../modules/snesrecomp/runner/src/snes/superfx.c) already implements
 upper-nibble selection through POR bit `04`. Its `pixel_address()` and
 `flush_pixel()` separately produce planar output in cartridge RAM. The new
 information is how this game's source selectors and row layout exercise
@@ -234,7 +234,7 @@ chip capacity claim is derived from them here. The project ROM's 2 MiB file
 size, emulator address masks and a chip family's theoretical capacity are
 different quantities.
 
-In local [superfx.c](modules/snesrecomp/runner/src/snes/superfx.c), `f->colr`
+In local [superfx.c](../modules/snesrecomp/runner/src/snes/superfx.c), `f->colr`
 drives pixel color; `f->vcr` is returned on `$303B` reads and initialized to 4.
 The same file already models plot options, output layout, instruction cache,
 two pixel-cache entries and buffered RAM/ROM activity. `RPIX` flushes pending

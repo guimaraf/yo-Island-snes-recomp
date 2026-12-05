@@ -135,7 +135,7 @@ Falha de criação da thread perde o lote e é informada em stderr. O custo real
 de CPU/I/O concorrente ainda depende de medição local. O script desabilita o trace
 legado no filho para evitar seu I/O contínuo. Reset aborta a coleta; save/load,
 rewind, netplay, turbo, frameskip e run-ahead invalidam a comparação proposta.
-Veja `YoshisIsland_errorRender.md` para limitações e roteiro individual.
+Veja `docs/YoshisIsland_errorRender.md` para limitações e roteiro individual.
 
 ## Trace legado por intervalo
 

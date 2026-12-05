@@ -1,7 +1,7 @@
 # Generated recompiler output — derived from a copyrighted ROM. Never commit.
 /src/gen/
 /recomp/funcs.h
-/_errorRender/
+/docs/_errorRender/
 /emulators/
 
 newPrompt.txt
